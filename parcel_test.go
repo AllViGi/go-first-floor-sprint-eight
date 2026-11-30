@@ -48,11 +48,7 @@ func TestAddGetDelete(t *testing.T) {
 	// проверьте, что значения всех полей в полученном объекте совпадают со значениями полей в переменной parcel
 	resParcel, err := store.Get(parcel.Number)
 	require.NoError(t, err)
-	assert.Equal(t, parcel.Number, resParcel.Number)
-	assert.Equal(t, parcel.Client, resParcel.Client)
-	assert.Equal(t, parcel.Status, resParcel.Status)
-	assert.Equal(t, parcel.Address, resParcel.Address)
-	assert.Equal(t, parcel.CreatedAt, resParcel.CreatedAt)
+	assert.Equal(t, parcel, resParcel)
 	// delete
 	// удалите добавленную посылку, убедитесь в отсутствии ошибки
 	// проверьте, что посылку больше нельзя получить из БД
@@ -158,10 +154,6 @@ func TestGetByClient(t *testing.T) {
 		// убедитесь, что значения полей полученных посылок заполнены верно
 		expected, ok := parcelMap[parcel.Number]
 		assert.True(t, ok)
-		assert.Equal(t, expected.Number, parcel.Number)
-		assert.Equal(t, expected.Client, parcel.Client)
-		assert.Equal(t, expected.Status, parcel.Status)
-		assert.Equal(t, expected.Address, parcel.Address)
-		assert.Equal(t, expected.CreatedAt, parcel.CreatedAt)
+		assert.Equal(t, expected, parcel)
 	}
 }
